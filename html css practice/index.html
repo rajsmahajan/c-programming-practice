@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 Idiot - Car Racing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🏎️ 3 Idiot</h1>
+
+    <div class="game-info">
+        <div>Score: <span id="score">0</span></div>
+        <div id="status">Ready to Race</div>
+    </div>
+
+    <div class="game-container">
+        <canvas id="game" width="360" height="600"></canvas>
+
+        <div id="overlay" class="overlay">
+            <h2 id="message">Welcome to 3 Idiot!</h2>
+            <p>Follow the road or you will crash!</p>
+            <button id="startBtn">START GAME</button>
+        </div>
+    </div>
+
+    <div class="boost-panel">
+        <button id="boostBtn">NITRO ⚡</button>
+        <div class="boost-track">
+            <div id="boostBar"></div>
+        </div>
+        <span id="boostStatus">BOOST READY</span>
+    </div>
+
+    <p class="instructions">
+        Steer: ← → or A / D | Nitro: SPACE
+    </p>
+
+    <div class="mobile-controls">
+        <button id="leftBtn">⬅ LEFT</button>
+        <button id="rightBtn">RIGHT ➡</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

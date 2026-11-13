@@ -1,10 +1,10 @@
 #include<stdio.h>
 
-int main() {
-    int age = 55;
-    int *ptr = &age;
-    int _age = *ptr;
+int main(){
+    int n;
+    printf("valuefor x:");
+    scanf("%d", &n);
+    printf("valude is: ", n++);
 
-    printf("%d", _age);
     return 0;
 }

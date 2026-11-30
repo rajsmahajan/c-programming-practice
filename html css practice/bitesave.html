@@ -1,0 +1,1000 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiteSave Grocery App</title>
+
+<style>
+:root {
+  --green: #176b45;
+  --light: #e8f5ed;
+  --text: #17231c;
+  --muted: #66736b;
+  --border: #e4eae5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f6f8f6;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: white;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.logo {
+  color: var(--green);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-weight: bold;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+}
+
+.add {
+  background: var(--light);
+  color: var(--green);
+}
+
+main {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 0 18px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #e4f4e9, white);
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin: 0 0 10px;
+}
+
+.hero p {
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: white;
+  color: var(--green);
+  padding: 9px 13px;
+  border-radius: 25px;
+  font-size: 13px;
+  border: 1px solid #d6e8dc;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.head input {
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.cat {
+  background: white;
+  border: 1px solid var(--border);
+}
+
+.cat.active {
+  background: var(--green);
+  color: white;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.product,
+.cart,
+.screen {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.product-img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: white;
+  border-radius: 12px;
+}
+
+.product h3 {
+  font-size: 17px;
+  margin: 12px 0 5px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  gap: 8px;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.cart {
+  position: sticky;
+  top: 85px;
+  height: max-content;
+}
+
+.cart h2 {
+  margin-top: 0;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 20px 0;
+  font-size: 14px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.cart-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.qty button {
+  padding: 5px 9px;
+  background: #f1f4f1;
+}
+
+.bill {
+  margin-top: 15px;
+}
+
+.bill-line {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.free {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.total {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  font-size: 19px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.fee-note {
+  background: var(--light);
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--green);
+}
+
+.checkout-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.screen {
+  display: none;
+  margin-top: 22px;
+}
+
+.screen.show {
+  display: block;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.field input,
+.field textarea {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font: inherit;
+  width: 100%;
+}
+
+.field textarea {
+  min-height: 75px;
+}
+
+.message {
+  color: #b42318;
+  font-size: 13px;
+  min-height: 18px;
+  margin: 10px 0;
+}
+
+.success {
+  background: var(--light);
+  color: var(--green);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.step {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+}
+
+@media(max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart {
+    position: static;
+  }
+}
+
+@media(max-width: 450px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .head input {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BiteSave</div>
+
+  <button class="primary"
+    onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+    🛒 Cart (<span id="count">0</span>)
+  </button>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Groceries without hidden fees.</h1>
+  <p>Pay for your groceries and delivery. Nothing extra.</p>
+
+  <div class="tags">
+    <span class="tag">✓ No platform fee</span>
+    <span class="tag">✓ No surge pricing</span>
+    <span class="tag">✓ Clear bill before checkout</span>
+  </div>
+</section>
+
+<div class="layout">
+
+<section>
+
+  <div class="head">
+    <h2>Shop groceries</h2>
+
+    <input
+      id="search"
+      type="text"
+      placeholder="Search products..."
+      oninput="renderProducts()">
+  </div>
+
+  <div class="categories">
+    <button class="cat active"
+      onclick="setCategory('All',this)">All</button>
+
+    <button class="cat"
+      onclick="setCategory('Atta',this)">Atta</button>
+
+    <button class="cat"
+      onclick="setCategory('Drinks',this)">Drinks</button>
+  </div>
+
+  <div class="products" id="products"></div>
+
+</section>
+
+<aside class="cart" id="cart">
+
+  <h2>Your Cart</h2>
+
+  <div id="cartItems" class="empty">
+    Your cart is empty. Add a product to get started.
+  </div>
+
+  <div class="bill">
+
+    <div class="bill-line">
+      <span>Item Total</span>
+      <b id="itemTotal">₹0</b>
+    </div>
+
+    <div class="bill-line">
+      <span>Delivery Fee</span>
+      <b id="deliveryFee">₹0</b>
+    </div>
+
+    <div class="bill-line">
+      <span>Platform Fee</span>
+      <b class="free">₹0</b>
+    </div>
+
+    <div class="bill-line">
+      <span>Surge Charge</span>
+      <b class="free">₹0</b>
+    </div>
+
+    <div class="bill-line total">
+      <span>Total</span>
+      <b id="grandTotal">₹0</b>
+    </div>
+
+  </div>
+
+  <div class="fee-note" id="feeNote">
+    Delivery is ₹20 for orders below ₹100
+    and ₹10 for orders of ₹100 or more.
+  </div>
+
+  <button
+    class="primary checkout-btn"
+    id="checkoutButton"
+    onclick="openCheckout()"
+    disabled>
+    Proceed to Checkout
+  </button>
+
+</aside>
+</div>
+
+<section class="screen" id="checkoutScreen">
+
+  <h2>Checkout</h2>
+  <p class="muted">Enter your delivery details.</p>
+
+  <form id="checkoutForm" novalidate>
+
+    <div class="fields">
+
+      <div class="field">
+        <label for="customerName">Full Name</label>
+        <input id="customerName" placeholder="Enter your name">
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <input id="phone" maxlength="10"
+          inputmode="numeric" placeholder="10-digit number">
+      </div>
+
+      <div class="field full">
+        <label for="address">Delivery Address</label>
+        <textarea id="address"
+          placeholder="House number, street, area"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="city">City</label>
+        <input id="city" placeholder="Enter city">
+      </div>
+
+      <div class="field">
+        <label for="pin">PIN Code</label>
+        <input id="pin" maxlength="6"
+          inputmode="numeric" placeholder="6-digit PIN">
+      </div>
+
+    </div>
+
+    <div id="formMessage" class="message"></div>
+
+    <button class="primary" type="submit">
+      Place Order
+    </button>
+
+    <button type="button" class="cat"
+      onclick="closeCheckout()">
+      Back to Cart
+    </button>
+
+  </form>
+
+</section>
+
+<section class="screen" id="tracking">
+
+  <h2>Order Confirmed!</h2>
+
+  <div class="success">
+    <b>Thank you for choosing BiteSave.</b>
+    <br>
+    Your demo order has been placed successfully.
+  </div>
+
+  <p id="orderSummary"></p>
+
+  <h3>Order Tracking</h3>
+
+  <div class="steps">
+    <div class="step">✓ <b>Order Placed</b> — We received your order.</div>
+    <div class="step">2 <b>Preparing Order</b> — Groceries are being prepared.</div>
+    <div class="step">3 <b>Out for Delivery</b> — Your order is on its way.</div>
+    <div class="step">4 <b>Delivered</b> — Enjoy your groceries!</div>
+  </div>
+
+  <button class="primary" onclick="newOrder()">
+    Start a New Order
+  </button>
+
+</section>
+
+</main>
+
+<footer>
+  BiteSave · Fair Prices. No Platform Fee. No Surge.
+</footer>
+
+<script>
+
+// PRODUCT INFORMATION FROM YOUR UPDATED PPT
+
+const products = [
+
+  {
+    id: 1,
+    name: "Aashirvaad Atta",
+    size: "1 kg pack",
+    category: "Atta",
+    price: 55,
+    image: "atta.jpeg"
+  },
+
+  {
+    id: 2,
+    name: "Aashirvaad Atta",
+    size: "10 kg pack",
+    category: "Atta",
+    price: 550,
+    image: "atta.jpeg"
+  },
+
+  {
+    id: 3,
+    name: "Campa Drink",
+    size: "200 ml bottle",
+    category: "Drinks",
+    price: 8,
+    image: "campa.jpeg"
+  },
+
+  {
+    id: 4,
+    name: "Campa Drink",
+    size: "500 ml bottle",
+    category: "Drinks",
+    price: 16,
+    image: "campa.jpeg"
+  },
+
+  {
+    id: 5,
+    name: "Campa Drink",
+    size: "1 litre bottle",
+    category: "Drinks",
+    price: 32,
+    image: "campa.jpeg"
+  },
+
+  {
+    id: 6,
+    name: "Campa Drink",
+    size: "2 litre bottle",
+    category: "Drinks",
+    price: 64,
+    image: "campa.jpeg"
+  }
+
+];
+
+let cart = {};
+let activeCategory = "All";
+
+function money(amount) {
+  return "₹" + amount.toLocaleString("en-IN");
+}
+
+// SHOW PRODUCTS
+
+function renderProducts() {
+
+  const search =
+    document.getElementById("search").value.toLowerCase();
+
+  const filtered = products.filter(product => {
+
+    const categoryMatch =
+      activeCategory === "All" ||
+      product.category === activeCategory;
+
+    const searchMatch =
+      (product.name + " " + product.size)
+      .toLowerCase().includes(search);
+
+    return categoryMatch && searchMatch;
+
+  });
+
+  document.getElementById("products").innerHTML =
+    filtered.map(product => `
+
+      <article class="product">
+
+        <img
+          class="product-img"
+          src="${product.image}"
+          alt="${product.name}">
+
+        <h3>${product.name}</h3>
+
+        <div class="muted">${product.size}</div>
+
+        <div class="product-bottom">
+
+          <span class="price">
+            ${money(product.price)}
+          </span>
+
+          <button
+            class="add"
+            onclick="addToCart(${product.id})">
+            + Add
+          </button>
+
+        </div>
+
+      </article>
+
+    `).join("") || "<p>No products found.</p>";
+
+}
+
+// CATEGORY FILTER
+
+function setCategory(category, button) {
+
+  activeCategory = category;
+
+  document.querySelectorAll(".cat").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  renderProducts();
+
+}
+
+// ADD TO CART
+
+function addToCart(id) {
+
+  cart[id] = (cart[id] || 0) + 1;
+
+  renderCart();
+
+}
+
+// CHANGE PRODUCT QUANTITY
+
+function changeQuantity(id, amount) {
+
+  cart[id] = (cart[id] || 0) + amount;
+
+  if (cart[id] <= 0) {
+    delete cart[id];
+  }
+
+  renderCart();
+
+}
+
+// CALCULATE ITEM TOTAL
+
+function getItemTotal() {
+
+  return products.reduce((total, product) => {
+
+    return total +
+      product.price * (cart[product.id] || 0);
+
+  }, 0);
+
+}
+
+// DELIVERY CHARGE FROM PPT
+
+function getDeliveryFee() {
+
+  const total = getItemTotal();
+
+  if (total === 0) return 0;
+
+  if (total < 100) return 20;
+
+  return 10;
+
+}
+
+// UPDATE CART
+
+function renderCart() {
+
+  const selected = products.filter(product =>
+    cart[product.id]
+  );
+
+  const count = Object.values(cart).reduce(
+    (a, b) => a + b, 0
+  );
+
+  document.getElementById("count").textContent = count;
+
+  const cartBox = document.getElementById("cartItems");
+
+  if (selected.length === 0) {
+
+    cartBox.className = "empty";
+
+    cartBox.textContent =
+      "Your cart is empty. Add a product to get started.";
+
+  } else {
+
+    cartBox.className = "";
+
+    cartBox.innerHTML = selected.map(product => `
+
+      <div class="cart-item">
+
+        <div>
+          <b>${product.name}</b>
+          <small>
+            ${product.size} · ${money(product.price)} each
+          </small>
+        </div>
+
+        <div class="qty">
+
+          <button
+            onclick="changeQuantity(${product.id},-1)">
+            −
+          </button>
+
+          <b>${cart[product.id]}</b>
+
+          <button
+            onclick="changeQuantity(${product.id},1)">
+            +
+          </button>
+
+        </div>
+
+      </div>
+
+    `).join("");
+
+  }
+
+  const itemTotal = getItemTotal();
+  const delivery = getDeliveryFee();
+
+  document.getElementById("itemTotal").textContent =
+    money(itemTotal);
+
+  document.getElementById("deliveryFee").textContent =
+    money(delivery);
+
+  document.getElementById("grandTotal").textContent =
+    money(itemTotal + delivery);
+
+  document.getElementById("checkoutButton").disabled =
+    count === 0;
+
+  document.getElementById("feeNote").textContent =
+    itemTotal === 0
+      ? "Delivery is ₹20 for orders below ₹100 and ₹10 for orders of ₹100 or more."
+      : itemTotal < 100
+        ? "Your item total is below ₹100. Delivery fee is ₹20."
+        : "Your item total is ₹100 or more. Delivery fee is ₹10.";
+
+}
+
+// OPEN CHECKOUT
+
+function openCheckout() {
+
+  if (getItemTotal() === 0) return;
+
+  document.getElementById("checkoutScreen")
+    .classList.add("show");
+
+  document.getElementById("tracking")
+    .classList.remove("show");
+
+  document.getElementById("checkoutScreen")
+    .scrollIntoView({ behavior: "smooth" });
+
+}
+
+// CLOSE CHECKOUT
+
+function closeCheckout() {
+
+  document.getElementById("checkoutScreen")
+    .classList.remove("show");
+
+}
+
+// PLACE ORDER
+
+document.getElementById("checkoutForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name =
+    document.getElementById("customerName").value.trim();
+
+  const phone =
+    document.getElementById("phone").value.trim();
+
+  const address =
+    document.getElementById("address").value.trim();
+
+  const city =
+    document.getElementById("city").value.trim();
+
+  const pin =
+    document.getElementById("pin").value.trim();
+
+  const message =
+    document.getElementById("formMessage");
+
+  if (!name || !phone || !address || !city || !pin) {
+
+    message.textContent =
+      "Please fill in all delivery details.";
+
+    return;
+
+  }
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+
+    message.textContent =
+      "Enter a valid 10-digit phone number.";
+
+    return;
+
+  }
+
+  if (!/^[0-9]{6}$/.test(pin)) {
+
+    message.textContent =
+      "Enter a valid 6-digit PIN code.";
+
+    return;
+
+  }
+
+  if (getItemTotal() === 0) {
+
+    message.textContent =
+      "Your cart is empty.";
+
+    return;
+
+  }
+
+  message.textContent = "";
+
+  const itemTotal = getItemTotal();
+  const delivery = getDeliveryFee();
+  const total = itemTotal + delivery;
+
+  const quantity = Object.values(cart).reduce(
+    (a, b) => a + b, 0
+  );
+
+  document.getElementById("orderSummary").textContent =
+
+    `Order for ${name}. ${quantity} item(s). ` +
+    `Item total: ${money(itemTotal)}. ` +
+    `Delivery: ${money(delivery)}. ` +
+    `Final total: ${money(total)}. ` +
+    `Address: ${address}, ${city} - ${pin}.`;
+
+  document.getElementById("checkoutScreen")
+    .classList.remove("show");
+
+  document.getElementById("tracking")
+    .classList.add("show");
+
+  document.getElementById("tracking")
+    .scrollIntoView({ behavior: "smooth" });
+
+});
+
+// START A NEW ORDER
+
+function newOrder() {
+
+  cart = {};
+
+  document.getElementById("checkoutForm").reset();
+
+  document.getElementById("tracking")
+    .classList.remove("show");
+
+  document.getElementById("search").value = "";
+
+  activeCategory = "All";
+
+  document.querySelectorAll(".cat").forEach((button, index) => {
+    button.classList.toggle("active", index === 0);
+  });
+
+  renderProducts();
+  renderCart();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+// INITIALIZE WEBSITE
+
+renderProducts();
+renderCart();
+
+</script>
+
+</body>
+</html>

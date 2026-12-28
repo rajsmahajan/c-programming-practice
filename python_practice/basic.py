@@ -1,4 +1,4 @@
-a = 5
-b = 2
-txt="@"
-print(a*txt*b)
+print("tell number which you want to print: ")
+a = int(input("a:"))
+b = int(input("b:"))
+print(a+b)
